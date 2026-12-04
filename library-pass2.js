@@ -71,6 +71,13 @@ const drillGuidance13 = {
     watch: 'Rotation and hip movement create reach and power. Shoulders stay organized.',
     mistake: 'Locking the shoulders rigidly instead of rotating through the torso and hips.'
   },
+  '80/100 Rotation': {
+    setup: 'Whole boat at a steady, controlled rate with enough boat speed to feel the difference between the two reach lengths.',
+    dose: '10 strokes at about 80% reach, then 10 strokes at 100% controlled rotation and reach. Repeat the pair several times.',
+    progression: 'Shorter controlled reach → full controlled rotation and reach → normal paddling with the same long spine.',
+    watch: 'Extra reach comes from rotation and a hip hinge, the spine stays long, and the boat runs better at 100% than at 80%.',
+    mistake: 'Chasing length by collapsing the spine or over-rotating instead of rotating with control.'
+  },
   'Catch and Pull': {
     setup: 'Best stopped or moving very slowly. Start fully organized at the front.',
     dose: 'Controlled single strokes or short sets. Keep quality high rather than adding rate.',
