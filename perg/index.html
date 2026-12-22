@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Winter Perg</title>
+<meta name="description" content="Guided paddle erg sessions, a 2-minute test and a private training log for a 28-week winter.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6e8eb" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1c1f24" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Winter Perg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Main">
+ <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M21 12h-6M12 21v-6M3 12h6"/></svg>Today</a>
+ <a href="#test"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9.5M9.5 2.5h5M12 2.5v4"/></svg>Test</a>
+ <a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-6 4 3 8-9M3 21.5h18"/></svg>Log</a>
+ <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M9.3 20V10M14.6 20V6M20 20V3"/></svg>Plan</a>
+</nav>
+
+<main id="v-today">
+ <div class="hero"><div class="wrap two">
+  <div class="lead">
+   <div class="head"><div><h1 id="t-title"></h1><p class="dim" id="t-sub"></p></div>
+    <div class="step"><button id="wk-prev" aria-label="Previous week">‹</button><button id="wk-next" aria-label="Next week">›</button></div></div>
+   <div class="seg" id="t-types" role="group" aria-label="Session"></div>
+   <div class="cuebox"><p class="dim">One cue this week</p><h2 id="t-cue"></h2></div>
+  </div>
+  <figure><div id="dial"></div><figcaption class="dim">Outer ring is left, inner ring is right</figcaption></figure>
+  <div class="acts"><button class="go" id="start">Start</button><button id="short" aria-pressed="false">Short day</button><button id="first"></button></div>
+ </div></div>
+ <section class="wrap body">
+  <div class="tip" id="tip" hidden><p><b>Add this app to your Home Screen before you log.</b> Use your browser's Share or menu button. It then opens full screen, works without a signal, and is much less likely to lose your log.</p><button id="tip-x">Got it</button></div>
+  <h2>Session</h2>
+  <ol class="steps" id="t-steps"></ol>
+  <p class="note" id="t-note"></p>
+ </section>
+</main>
+
+<main id="v-test" hidden>
+ <div class="hero"><div class="wrap">
+  <h1>2-minute test</h1><p id="x-next"></p>
+  <div class="acts"><button class="go" id="x-start">Start test</button><button id="x-side"></button></div>
+ </div></div>
+ <section class="wrap body">
+  <div id="x-results"></div>
+  <h2>Same test every time</h2>
+  <ul>
+   <li>Same Perg, bungee setting, swing arm position, time of day and warm-up. Write the setup down.</li>
+   <li>10 minutes to warm up, 1 minute of rest, then 2 minutes for distance. Easy paddling after.</li>
+   <li>Paddle one side the whole way and keep that side all winter.</li>
+   <li>Build over the first 5 strokes, hold a rate you can keep, then lift in the last 30 seconds.</li>
+   <li>Move the test if you are ill or in pain.</li>
+  </ul>
+  <button id="x-add">Enter a result by hand</button>
+ </section>
+</main>
+
+<main id="v-log" hidden>
+ <div class="hero"><div class="wrap"><h1>Log</h1><dl id="l-stats"></dl>
+  <div class="acts"><button class="go" id="l-add">Add a session</button></div></div></div>
+ <section class="wrap body">
+  <div id="l-chartbox"><h2>Easy pace</h2><p class="dim" id="l-chartnote"></p><svg id="l-chart" role="img" aria-label="Metres per minute by session"></svg></div>
+  <h2>Sessions</h2>
+  <div id="l-list"></div>
+  <h2>Keep your log safe</h2>
+  <p id="sync"></p>
+  <div class="acts"><button id="l-back">Save a backup</button><button id="l-rest">Restore a backup</button><button id="l-csv">Export CSV</button></div>
+  <input type="file" id="l-file" accept=".json,application/json" hidden>
+ </section>
+</main>
+
+<main id="v-plan" hidden>
+ <div class="hero"><div class="wrap"><h1>28 weeks</h1><p class="dim">Minutes per easy session. Red marks the optional interval session, and pale bars are lighter weeks.</p><div id="p-chart" role="group" aria-label="Choose a week"></div></div></div>
+ <section class="wrap body">
+  <div id="p-weeks"></div>
+  <h2>Settings</h2>
+  <form id="p-set" class="grid" autocomplete="off">
+   <label>Week 1 starts<input type="date" id="s-start" required></label>
+   <label>Easy rate (spm)<input type="number" id="s-easy" min="30" max="80" required></label>
+   <label>Race rate (spm)<input type="number" id="s-race" min="50" max="100" required></label>
+   <label>Paddler code<input id="s-code" maxlength="8" placeholder="Optional"></label>
+   <label class="wide">Perg setup<input id="s-erg" maxlength="60" placeholder="Bungee setting, swing arm position"></label>
+   <div class="wide"><button class="go">Save settings</button></div>
+  </form>
+  <h2>Where this plan comes from</h2>
+  <ul>
+   <li><b>Sagwan winter guide:</b> minutes each week, lighter weeks, interval rounds and effort, one or two sessions a week, no all-out sprints.</li>
+   <li><b>KDBC cue and drill cards:</b> drill names and cues, adapted because an erg has no water, boat or crew.</li>
+   <li><b>Coaching draft:</b> stroke rates, which drill falls in which week, and side changes. Change the rates above.</li>
+   <li><b>Shoulders and back:</b> the guide suggests a bike or another low-impact option and does not include a paddle erg. Use the bike when your shoulders or back need the rest.</li>
+   <li><b>Back on the water:</b> let water sessions replace the interval session.</li>
+  </ul>
+  <p><a href="https://sagwanathletics.com/training">Open the Sagwan Training Hub</a></p>
+ </section>
+</main>
+
+<main id="v-form" hidden>
+ <div class="hero"><div class="wrap"><h1 id="f-title"></h1><p class="dim" id="f-sub"></p></div></div>
+ <section class="wrap body"><form id="form" class="grid" autocomplete="off">
+  <label>Date<input type="date" id="f-date" required></label>
+  <label id="f-typebox">Session<select id="f-type"></select></label>
+  <label id="f-cpbox">Checkpoint<select id="f-cp"><option>Familiarization</option><option>Baseline</option><option>Mid</option><option>End</option></select></label>
+  <label id="f-minbox">Minutes<input type="number" id="f-min" min="1" max="180" step="any" inputmode="decimal"></label>
+  <label>Distance (m)<input type="number" id="f-dist" min="1" max="50000" step="any" inputmode="decimal"></label>
+  <label>Average rate (spm)<input type="number" id="f-spm" min="0" max="150" step="any" inputmode="decimal"></label>
+  <label>Effort, 0 to 10<input type="number" id="f-rpe" min="0" max="10" step="0.5" inputmode="decimal"></label>
+  <label>Pain, 0 to 10<input type="number" id="f-pain" min="0" max="10" step="1" inputmode="numeric" placeholder="Shoulder or back"></label>
+  <label>Side<select id="f-side"><option>Both</option><option>Left</option><option>Right</option></select></label>
+  <label class="wide">Perg setup<input id="f-erg" maxlength="60" placeholder="Bungee setting, swing arm position"></label>
+  <label class="wide">Notes<textarea id="f-notes" rows="3" maxlength="1000"></textarea></label>
+  <p class="wide dim">Copy distance and rate from the Perg monitor. Rate the whole session, ideally about 30 minutes after you finish. You can save now and edit it later.</p>
+  <div class="wide acts"><button class="go">Save</button><button type="button" id="f-cancel">Cancel</button></div>
+ </form></section>
+</main>
+
+<div id="runner" hidden>
+ <div class="top"><button id="r-end">End</button><span id="r-count"></span><button id="r-sound"></button></div>
+ <div class="mid">
+  <div id="rside"></div>
+  <div id="rdial"></div>
+  <div class="words"><div id="rspm"><i></i><span></span></div><p id="rcue"></p><p id="rnext" aria-live="polite"></p></div>
+ </div>
+ <div class="ctl"><button id="r-back">Back</button><button class="go" id="r-pause">Pause</button><button id="r-skip">Skip</button></div>
+</div>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<script src="app.js"></script>
+</body>
+</html>
