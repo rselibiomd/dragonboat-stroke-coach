@@ -20,9 +20,10 @@ const DR={
  hang:['Hang Time - Float it Back',8,'Pull at normal speed, then float the paddle back 2 to 3 times slower.'],
  rate:['Stroke Rate',7,'10 slow strokes, count 3-2-1-Up, then 10 at a higher rate. Keep the length the same.']};
 const WK=[['Sit tall','tall'],['Hinge from the hips','tall'],['Rotate first','rot'],['Show your back','rot'],['Set early','pause'],['Bury first','catch'],['Quiet entry','pause'],['Sit tall','tall'],['Rotate, then reach','body'],['Legs and hips','body'],['Drive with the legs','legs'],['Out at the hip','hang'],['Let it run','hang'],['Stay long','rot'],['Catch, then go','catch'],['Set early','pause'],['Rate up, stay long','rate'],['Legs and hips','rate'],['Bury first','rate'],['Sit tall','tall'],['Stay long','rate'],['Rotate first','rate'],['Fast but powerful','rate'],['Let it run','hang'],['Rotate, then reach','rot'],['Bury first','catch'],['Legs and hips','body'],['Sit tall','tall']];
-const TYPES={tech:'Technique',steady:'Easy steady',int:'Intervals'},ALL={...TYPES,other:'Other erg session',test:'2-minute test'};
+const TYPES={tech:'Technique',steady:'Easy steady',int:'Intervals',skill:'Drill review',recov:'Short easy'},ALL={...TYPES,other:'Other erg session',test:'2-minute test'};
 const TESTS=[['Familiarization','2027-01-04'],['Baseline','2027-01-11'],['Mid','2027-03-08'],['End','2027-04-19']];
-const DEF={start:'2027-01-04',easy:50,race:69,code:'',erg:'',testSide:'L'};
+const DEF={start:'2027-01-04',easy:50,race:69,code:'',erg:'',testSide:'L',per:4};
+const SHORT=15,RAMP=3; // minutes in an added session; weeks before the fourth session starts
 
 /* ---------- store: this device only, with backup files ---------- */
 let docs=LS.get('docs',{});
@@ -44,23 +45,36 @@ function clean(d){ // accept only known fields from a backup file
 }
 
 /* ---------- sessions ---------- */
-let sel={wk:null,type:null,short:false,first:null},page='today';
+let sel={wk:null,type:null,short:false,first:null,swap:false},page='today';
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const curWeek=()=>Math.min(28,Math.max(1,Math.floor(days(parse(S().start),today())/7)+1));
 const week=()=>sel.wk??curWeek(),wkDate=w=>addDays(parse(S().start),(w-1)*7);
 const other=s=>s==='L'?'R':'L';
+const testIn=w=>TESTS.find(([,d])=>{const k=days(wkDate(w),parse(d));return k>=0&&k<7});
+/* The week around strength on Monday and Thursday. The winter guide sets one or two sessions; the short ones are added here. */
+function sched(w,swap=false){
+ const per=+S().per,main=ROUNDS[w]&&!swap?'int':'steady',light=LIGHT.includes(w);
+ if(testIn(w))return per<3?[['Tue','tech'],['Sat','test']]:[['Tue','tech'],['Wed','recov'],['Sat','test']];
+ if(per<3)return [['Tue','tech'],['Sat',main]];
+ if(light)return [['Tue','tech'],['Fri','skill'],['Sat','recov']];
+ return per<4||w<=RAMP?[['Tue','tech'],['Fri','skill'],['Sat',main]]:[['Tue','tech'],['Wed','recov'],['Fri','skill'],['Sat',main]];
+}
+const minsOf=(w,t)=>t==='int'?13+3*ROUNDS[w]:t==='skill'||t==='recov'?SHORT:t==='test'?16:MIN[w-1];
+const weekMin=(w,swap)=>sched(w,swap).reduce((n,[,t])=>n+minsOf(w,t),0);
 function split(sec,n,first,base){let s=first;return Array.from({length:n},()=>{const g={...base,sec:sec/n,side:s};s=other(s);return g})}
 function build(w,type,short,first){
- const s=S(),cue=WK[w-1][0],d=DR[WK[w-1][1]],e=+s.easy,warm={k:'easy',name:'Warm-up',spm:Math.max(30,e-5),cue:'Easy. Loosen the hips and shoulders'},cool={k:'easy',name:'Cool-down',spm:Math.max(30,e-5),cue:'Easy. Breathe'};
+ const s=S(),cue=WK[w-1][0],d=DR[WK[type==='skill'&&w>1?w-2:w-1][1]],e=+s.easy-(type==='recov'?5:0),warm={k:'easy',name:'Warm-up',spm:Math.max(30,e-5),cue:'Easy. Loosen the hips and shoulders'},cool={k:'easy',name:'Cool-down',spm:Math.max(30,e-5),cue:'Easy. Breathe'};
  if(type==='int'){
   const n=ROUNDS[w],spm=s.race-UNDER[w],out=split(480,4,first,warm);let side=first;
   for(let i=0;i<n;i++){out.push({k:'brisk',name:'Brisk '+(i+1)+' of '+n,sec:60,side,spm,cue});out.push({k:'easy',name:'Easy',sec:60,side,spm:e-5,cue:'Easy. Settle your breathing'});side=other(side);out.push({k:'easy',name:'Easy',sec:60,side,spm:e-5,cue:'Get set for the next one'})}
   return out.concat(split(300,2,first,cool));
  }
- const M=(short?15:MIN[w-1])*60,dr=type==='tech'?(short?240:M>=1800?480:240):0,rest=M-240-dr-120;
+ if(type==='test')return testSegs();
+ const M=(short?15:minsOf(w,type))*60,dr=type==='skill'?240:type==='tech'?(short?240:M>=1800?480:240):0,rest=M-240-dr-120;
  let n=Math.max(2,Math.round(rest/2/150)*2),c=Math.floor(rest/n/10)*10;const left=rest-c*n;
  return [...split(240,2,first,warm),...(dr?split(dr,dr/60,first,{k:'drill',name:d[0],spm:0,cue:d[2]}):[]),...split(c*n,n,first,{k:'easy',name:'Easy paddling',spm:e,cue}),...split(120+left,2,first,cool)];
 }
+function testSegs(){const s=S(),d=s.testSide,e=+s.easy;return [...split(480,4,d,{k:'easy',name:'Warm-up',spm:e,cue:'Easy. Loosen the hips and shoulders'}),{k:'easy',name:'Build',sec:60,side:d,spm:e+10,cue:'A little firmer, still in control'},{k:'easy',name:'Easy',sec:60,side:d,spm:e-5,cue:'Settle'},{k:'rest',name:'Rest',sec:60,cue:'Reset the monitor to zero. Check the resistance setting'},{k:'test',name:'Test',sec:120,side:d,cue:'Build, hold, then lift in the last 30 seconds'},{k:'easy',name:'Note your distance',sec:60,cue:'Read the monitor now, then paddle easily'},...split(120,2,other(d),{k:'easy',name:'Cool-down',spm:e-5,cue:'Easy. Breathe'})]}
 const total=a=>a.reduce((t,g)=>t+g.sec,0);
 function lastFirst(){const l=logs().find(x=>x.first);return l?other(l.first):'L'}
 const doneIn=(w,t)=>logs().some(l=>l.week===w&&l.type===t);
@@ -79,26 +93,32 @@ function wheel(segs,big,small){
  return `<svg viewBox="0 0 320 320" role="img" aria-label="${small} session alternating left and right sides"><defs><linearGradient id="gw" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ee3a46"/><stop offset="1" stop-color="#b81622"/></linearGradient></defs>${rings(segs)}<circle cx="160" cy="164" r="111" fill="#0002"/><circle cx="160" cy="160" r="111" fill="url(#gw)"/>${blades}<circle cx="160" cy="160" r="107" fill="none" stroke="#ff8a92" stroke-width="1.5" opacity=".7"/><circle cx="160" cy="163" r="60" fill="#0003"/><circle cx="160" cy="160" r="58" fill="var(--cap)"/><text x="160" y="172" text-anchor="middle" font-size="54" font-weight="780" fill="var(--ink)">${big}</text><text x="160" y="193" text-anchor="middle" font-size="15" font-weight="600" fill="var(--dim)">minutes</text></svg>`;
 }
 function draw(){
- const s=S(),w=week(),types=ROUNDS[w]?['tech','steady','int']:['tech','steady'];
- if(!types.includes(sel.type))sel.type=types.find(t=>t!=='int'&&!doneIn(w,t))||'tech';
+ const s=S(),w=week(),plan=sched(w,sel.swap),types=plan.map(x=>x[1]),wkLogs=logs().filter(l=>l.week===w);
+ if(!types.includes(sel.type))sel.type=types.find(t=>!doneIn(w,t))||'tech';
  const first=sel.first||lastFirst(),segs=build(w,sel.type,sel.short,first),T=total(segs),st=wkDate(w),before=days(today(),parse(s.start));
  $('t-title').textContent='Week '+w+(LIGHT.includes(w)?', lighter':'');
- $('t-sub').textContent=nice(st)+' to '+nice(addDays(st,6))+(before>0?'. Week 1 starts in '+before+' day'+(before>1?'s':''):w===curWeek()?'. This week':'');
+ $('t-sub').textContent=nice(st)+' to '+nice(addDays(st,6))+(before>0?'. Week 1 starts in '+before+' day'+(before>1?'s':''):'');
+ $('t-prog').textContent=wkLogs.length?`${wkLogs.length} of ${plan.length} sessions done, ${Math.round(wkLogs.reduce((n,l)=>n+(l.type==='test'?16:+l.min||0),0))} of ${weekMin(w,sel.swap)} minutes`:`${plan.length} sessions, ${weekMin(w,sel.swap)} minutes`;
  $('wk-prev').disabled=w<2;$('wk-next').disabled=w>27;
- $('t-types').innerHTML=types.map(t=>`<button data-type="${t}" aria-pressed="${t===sel.type}">${TYPES[t]}${doneIn(w,t)?' ✓':''}</button>`).join('');
+ $('t-types').innerHTML=plan.map(([d,t])=>`<button data-type="${t}" aria-pressed="${t===sel.type}"><small>${doneIn(w,t)?'Done ✓':d}</small>${t==='test'?'2-min test':TYPES[t]}</button>`).join('');
  $('dial').innerHTML=wheel(segs,Math.round(T/60),clock(T));
- $('start').textContent='Start '+TYPES[sel.type].toLowerCase();
- $('short').hidden=sel.type==='int';$('short').setAttribute('aria-pressed',sel.short);
+ $('start').textContent='Start '+(sel.type==='test'?'2-minute test':TYPES[sel.type].toLowerCase());
+ $('short').hidden=!['tech','steady'].includes(sel.type);$('swap').hidden=!ROUNDS[w]||!['int','steady'].includes(sel.type)||!!testIn(w);$('swap').textContent=sel.swap?'Do intervals instead':'Do easy steady instead';$('first').hidden=sel.type==='test';$('short').setAttribute('aria-pressed',sel.short);
  $('first').textContent='First side: '+(first==='L'?'left':'right');
  $('t-cue').textContent=WK[w-1][0];
  const groups=[];segs.forEach(g=>{const l=groups.at(-1),n=sel.type==='int'&&/Brisk|^Easy$/.test(g.name)?'rounds':g.name;if(l&&l.n===n){l.sec+=g.sec;l.c++}else groups.push({n,g,sec:g.sec,c:1})});
  $('t-steps').innerHTML=groups.map(({n,g,sec,c})=>{let h,p;
   if(n==='rounds'){h=ROUNDS[w]+' rounds: 1 minute brisk, 2 minutes easy';p=`Brisk is effort 6 to 7 at about ${s.race-UNDER[w]} spm. If effort goes past 7, lower the rate. No sprinting.`}
-  else if(g.k==='drill'){h=n;p=g.cue+' Change sides every minute. Adapted for the erg from Card '+DR[WK[w-1][1]][1]+'.'}
-  else if(n==='Easy paddling'){h=n;p=`You can talk in full sentences, at about ${g.spm} spm. Change sides every ${clock(g.sec)}.`}
-  else{h=n;p=`About ${g.spm} spm, half on each side.`}
+  else if(g.k==='drill'){h=n;p=g.cue+' Change sides every minute. Adapted for the erg from Card '+DR[WK[sel.type==='skill'&&w>1?w-2:w-1][1]][1]+'.'}
+  else if(n==='Easy paddling'){h=n;p=`${sel.type==='recov'?'Very light, effort 2 to 3. ':''}You can talk in full sentences, at about ${g.spm} spm. Change sides every ${clock(g.sec)}.`}
+  else if(n==='Rest'||n==='Test'){h=n;p=g.cue+'.'}
+  else{h=n;p=`About ${g.spm} spm`+(sel.type==='test'?'.':', half on each side.')}
   const c1=n==='rounds'?'brisk':g.k==='drill'?'drill':n==='Easy paddling'?'':'soft';return `<li><i class="${c1}"></i><b>${clock(sec)}</b><div><h3>${esc(h)}</h3><p class="dim">${esc(p)}</p></div></li>`}).join('');
- $('t-note').textContent=sel.type==='int'?'Only after your week 16 coach review in the hub. Do this at most once a week, in place of an easy session, and at least a day away from strength work.':LIGHT.includes(w)?'Lighter week. Do less on purpose, and complete your coach review in the hub.':'This replaces the hub\'s easy endurance session, so log the same minutes there. One a week is enough at first, two at most. If you are sore, unwell or short of sleep, take the short day or use the bike.';
+ $('t-note').textContent=sel.type==='int'?'Only after your week 16 coach review in the hub. Do this at most once a week, and at least a day away from strength work.'
+  :sel.type==='test'?'Do this rested, with a day off the erg and strength work before it. The easy steady and drill review sessions drop out this week to make room.'
+  :sel.type==='skill'||sel.type==='recov'?'An added session, on top of the one or two in the hub\'s winter guide. Keep it easy. It is the first to drop when your shoulders or back are sore, or you slept badly.'
+  :LIGHT.includes(w)?'Lighter week. Do less on purpose, and complete your coach review in the hub.'
+  :'This is one of your main sessions and takes the place of the hub\'s easy endurance, so log the same minutes there. If you are sore, unwell or short of sleep, take the short day or use the bike.';
  drawTest();drawLog();drawPlan();sync();
 }
 const testsOf=()=>logs().filter(l=>l.type==='test'&&l.dist>0).reverse();
@@ -131,10 +151,10 @@ function chart(){
 }
 function drawPlan(){
  const PH={1:'Foundation',9:'Build strength',17:'Strength into power',25:'Ready for water'},cw=curWeek();
- $('p-chart').innerHTML=MIN.map((m,i)=>`<button data-wk="${i+1}" class="${LIGHT.includes(i+1)?'l ':''}${i+1===cw?'now':''}" aria-label="Week ${i+1}, ${m} minutes">${ROUNDS[i+1]?`<i class="r" style="height:${ROUNDS[i+1]*5}px"></i>`:''}<i style="height:${m*2.8}px"></i></button>`).join('');
- $('p-weeks').innerHTML=MIN.map((m,i)=>{const w=i+1,r=ROUNDS[w],st=wkDate(w),t=TESTS.find(([,d])=>{const k=days(st,parse(d));return k>=0&&k<7});
-  return (PH[w]?`<h2>${PH[w]}</h2>`:'')+`<button class="wk${w===cw?' now':''}" data-wk="${w}"><span><b>Week ${w}</b><span class="dim">${nice(st)}</span></span><span>${esc(WK[i][0])}<span class="dim">${esc(DR[WK[i][1]][0])}</span>${t?`<em>${t[0]} test</em>`:''}</span><span><b>${m} min</b>${r?`<em class="dim">${r} rounds</em>`:LIGHT.includes(w)?'<span class="dim">Lighter</span>':''}</span></button>`}).join('');
- if(!$('p-set').contains(document.activeElement)){const s=S();for(const k of['start','easy','race','code','erg'])$('s-'+k).value=s[k]}
+ $('p-chart').innerHTML=MIN.map((m,i)=>`<button data-wk="${i+1}" class="${LIGHT.includes(i+1)?'l ':''}${i+1===cw?'now':''}" aria-label="Week ${i+1}, ${weekMin(i+1)} minutes">${sched(i+1).some(x=>x[1]==='int')?`<i class="r" style="height:${minsOf(i+1,'int')*1.4}px"></i>`:''}<i style="height:${(weekMin(i+1)-(sched(i+1).some(x=>x[1]==='int')?minsOf(i+1,'int'):0))*1.4}px"></i></button>`).join('');
+ $('p-weeks').innerHTML=MIN.map((m,i)=>{const w=i+1,st=wkDate(w),t=testIn(w);
+  return (PH[w]?`<h2>${PH[w]}</h2>`:'')+`<button class="wk${w===cw?' now':''}" data-wk="${w}"><span><b>Week ${w}</b><span class="dim">${nice(st)}</span></span><span>${esc(WK[i][0])}<span class="dim">${esc(DR[WK[i][1]][0])}</span>${t?`<em>${t[0]} test</em>`:''}</span><span><b>${weekMin(w)} min</b><span class="dim">${sched(w).length} sessions${LIGHT.includes(w)?', lighter':''}</span></span></button>`}).join('');
+ if(!$('p-set').contains(document.activeElement)){const s=S();for(const k of['start','per','easy','race','code','erg'])$('s-'+k).value=s[k]}
 }
 
 /* ---------- pages ---------- */
@@ -163,7 +183,7 @@ $('form').onsubmit=e=>{e.preventDefault();
  const back=edit.from;put(edit.id||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d);
  if(d.erg&&!S().erg)put('settings',{...S(),erg:d.erg});
  LS.set('draft',null);edit=null;sel.type=null;sel.first=null;draw();show(d.type==='test'?'test':back==='today'?'log':back);
- toast(d.pain>=4?'Saved. With pain at '+d.pain+', use the bike next time and save a concern for your coach in the hub.':d.type==='test'?'Test saved.':'Saved. Log '+(d.min||'')+' minutes in the hub too.')};
+ toast(d.pain>=4?'Saved. With pain at '+d.pain+', drop the short sessions this week, use the bike next time and save a concern for your coach in the hub.':d.type==='test'?'Test saved.':'Saved. Log '+(d.min||'')+' minutes in the hub too.')};
 $('f-cancel').onclick=()=>{const b=edit?.from||'log';LS.set('draft',null);edit=null;show(b)};
 
 /* ---------- timer ---------- */
@@ -210,11 +230,13 @@ $('wk-next').onclick=()=>{sel.wk=Math.min(28,week()+1);sel.type=null;draw()};
 $('t-types').onclick=e=>{const b=e.target.closest('[data-type]');if(b){sel.type=b.dataset.type;draw();$('t-types').querySelector('[aria-pressed=true]').focus()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b){sel.wk=+b.dataset.wk;sel.type=null;draw();show('today')}});
 $('short').onclick=()=>{sel.short=!sel.short;draw()};
+$('swap').onclick=()=>{sel.swap=!sel.swap;sel.type=sel.swap?'steady':'int';draw()};
+$('t-log').onclick=()=>{const w=week(),t=sel.type;openForm(t==='test'?{type:'test',cp:nextCp(),side:S().testSide==='L'?'Left':'Right'}:{type:t,week:w,min:sel.short&&(t==='tech'||t==='steady')?SHORT:minsOf(w,t),side:'Both'})};
 $('first').onclick=()=>{sel.first=other(sel.first||lastFirst());draw()};
-$('start').onclick=()=>{const w=week(),f=sel.first||lastFirst();begin(build(w,sel.type,sel.short,f),{type:sel.type,week:w,first:f,side:'Both'})};
+$('start').onclick=()=>{const w=week(),f=sel.first||lastFirst();if(sel.type==='test')return $('x-start').click();begin(build(w,sel.type,sel.short,f),{type:sel.type,week:w,first:f,side:'Both'})};
 $('x-side').onclick=()=>{const s=S();put('settings',{...s,testSide:other(s.testSide)})};
 const nextCp=()=>{const r=testsOf();return (TESTS.find(([n])=>!r.some(x=>x.cp===n))||TESTS[3])[0]};
-$('x-start').onclick=()=>{const s=S(),d=s.testSide,e=+s.easy;begin([...split(480,4,d,{k:'easy',name:'Warm-up',spm:e,cue:'Easy. Loosen the hips and shoulders'}),{k:'easy',name:'Build',sec:60,side:d,spm:e+10,cue:'A little firmer, still in control'},{k:'easy',name:'Easy',sec:60,side:d,spm:e-5,cue:'Settle'},{k:'rest',name:'Rest',sec:60,cue:'Reset the monitor to zero. Check the resistance setting'},{k:'test',name:'Test',sec:120,side:d,cue:'Build, hold, then lift in the last 30 seconds'},{k:'easy',name:'Note your distance',sec:60,cue:'Read the monitor now, then paddle easily'},...split(120,2,other(d),{k:'easy',name:'Cool-down',spm:e-5,cue:'Easy. Breathe'})],{type:'test',cp:nextCp(),side:d==='L'?'Left':'Right'})};
+$('x-start').onclick=()=>begin(testSegs(),{type:'test',cp:nextCp(),side:S().testSide==='L'?'Left':'Right'});
 $('x-add').onclick=()=>openForm({type:'test',cp:nextCp(),side:S().testSide==='L'?'Left':'Right'});
 $('l-add').onclick=()=>openForm({type:'steady',side:'Both'});
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Your browser blocked copying. Try again from the page itself.')}};
@@ -231,11 +253,11 @@ $('l-rest').onclick=()=>$('l-file').click();
 $('l-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const b=JSON.parse(await f.text());if(b.app!=='winter-perg'||!b.docs)throw 0;const old=docs,next={...LS.get('docs',docs)};let n=0;
   for(const [id,d] of Object.entries(b.docs)){if(id==='settings'||!/^[\w-]{1,40}$/.test(id)||id==='__proto__')continue;const c=clean(d);if(c){next[id]=c;n++}}
-  const s=b.docs.settings;if(s&&!next.settings&&/^\d{4}-\d\d-\d\d$/.test(s.start))next.settings={...DEF,start:s.start,easy:+s.easy||50,race:+s.race||69,code:String(s.code||'').slice(0,8),erg:String(s.erg||'').slice(0,60),testSide:s.testSide==='R'?'R':'L'};
+  const s=b.docs.settings;if(s&&!next.settings&&/^\d{4}-\d\d-\d\d$/.test(s.start))next.settings={...DEF,start:s.start,easy:+s.easy||50,race:+s.race||69,code:String(s.code||'').slice(0,8),erg:String(s.erg||'').slice(0,60),testSide:s.testSide==='R'?'R':'L',per:[2,3,4].includes(s.per)?s.per:4};
   docs=next;if(!LS.set('docs',docs)){docs=old;throw 0}draw();toast(n+' entries restored.','Undo',()=>{docs=old;LS.set('docs',docs);draw()});
  }catch{toast('That file is not a Winter Perg backup, or it could not be saved.')}};
 $('tip-x').onclick=()=>{LS.set('tip',1);$('tip').hidden=true};
-$('p-set').onsubmit=e=>{e.preventDefault();document.activeElement.blur();put('settings',{...S(),start:$('s-start').value,easy:+$('s-easy').value,race:+$('s-race').value,code:$('s-code').value.trim(),erg:$('s-erg').value.trim()});sel.wk=null;draw();toast('Settings saved.')};
+$('p-set').onsubmit=e=>{e.preventDefault();document.activeElement.blur();put('settings',{...S(),start:$('s-start').value,per:+$('s-per').value,easy:+$('s-easy').value,race:+$('s-race').value,code:$('s-code').value.trim(),erg:$('s-erg').value.trim()});sel.wk=null;draw();toast('Settings saved.')};
 const ro=new ResizeObserver(()=>chart());ro.observe($('l-chartbox'));
 
 /* ---------- boot ---------- */

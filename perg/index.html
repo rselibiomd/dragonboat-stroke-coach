@@ -26,19 +26,20 @@
 <main id="v-today">
  <div class="hero"><div class="wrap two">
   <div class="lead">
-   <div class="head"><div><h1 id="t-title"></h1><p class="dim" id="t-sub"></p></div>
+   <div class="head"><div><h1 id="t-title"></h1><p class="dim" id="t-sub"></p><p id="t-prog"></p></div>
     <div class="step"><button id="wk-prev" aria-label="Previous week">‹</button><button id="wk-next" aria-label="Next week">›</button></div></div>
    <div class="seg" id="t-types" role="group" aria-label="Session"></div>
    <div class="cuebox"><p class="dim">One cue this week</p><h2 id="t-cue"></h2></div>
   </div>
   <figure><div id="dial"></div><figcaption class="dim">Outer ring is left, inner ring is right</figcaption></figure>
-  <div class="acts"><button class="go" id="start">Start</button><button id="short" aria-pressed="false">Short day</button><button id="first"></button></div>
+  <div class="acts"><button class="go" id="start">Start</button><button id="t-log">Log it</button><button id="short" aria-pressed="false">Short day</button><button id="first"></button><button id="swap" hidden></button></div>
  </div></div>
  <section class="wrap body">
   <div class="tip" id="tip" hidden><p><b>Add this app to your Home Screen before you log.</b> Use your browser's Share or menu button. It then opens full screen, works without a signal, and is much less likely to lose your log.</p><button id="tip-x">Got it</button></div>
   <h2>Session</h2>
   <ol class="steps" id="t-steps"></ol>
   <p class="note" id="t-note"></p>
+  <p class="dim">Days are a suggestion around strength work on Monday and Thursday, with Sunday off. Move them to fit, and do any session in any order. Every session you save counts toward the week.</p>
  </section>
 </main>
 
@@ -63,7 +64,7 @@
 
 <main id="v-log" hidden>
  <div class="hero"><div class="wrap"><h1>Log</h1><dl id="l-stats"></dl>
-  <div class="acts"><button class="go" id="l-add">Add a session</button></div></div></div>
+  <div class="acts"><button class="go" id="l-add">Add a session</button></div><p class="dim" style="margin-top:12px">Timed sessions open this form by themselves when they end.</p></div></div>
  <section class="wrap body">
   <div id="l-chartbox"><h2>Easy pace</h2><p class="dim" id="l-chartnote"></p><svg id="l-chart" role="img" aria-label="Metres per minute by session"></svg></div>
   <h2>Sessions</h2>
@@ -76,12 +77,13 @@
 </main>
 
 <main id="v-plan" hidden>
- <div class="hero"><div class="wrap"><h1>28 weeks</h1><p class="dim">Minutes per easy session. Red marks the optional interval session, and pale bars are lighter weeks.</p><div id="p-chart" role="group" aria-label="Choose a week"></div></div></div>
+ <div class="hero"><div class="wrap"><h1>28 weeks</h1><p class="dim">Erg minutes per week. Red marks the optional interval session, and pale bars are lighter weeks.</p><div id="p-chart" role="group" aria-label="Choose a week"></div></div></div>
  <section class="wrap body">
   <div id="p-weeks"></div>
   <h2>Settings</h2>
   <form id="p-set" class="grid" autocomplete="off">
    <label>Week 1 starts<input type="date" id="s-start" required></label>
+   <label>Sessions a week<select id="s-per"><option value="2">2, as in the guide</option><option value="3">3</option><option value="4">4, from week 4</option></select></label>
    <label>Easy rate (spm)<input type="number" id="s-easy" min="30" max="80" required></label>
    <label>Race rate (spm)<input type="number" id="s-race" min="50" max="100" required></label>
    <label>Paddler code<input id="s-code" maxlength="8" placeholder="Optional"></label>
@@ -90,9 +92,10 @@
   </form>
   <h2>Where this plan comes from</h2>
   <ul>
-   <li><b>Sagwan winter guide:</b> minutes each week, lighter weeks, interval rounds and effort, one or two sessions a week, no all-out sprints.</li>
+   <li><b>Sagwan winter guide:</b> minutes each week, lighter weeks, interval rounds and effort, and one or two sessions a week with no all-out sprints.</li>
+   <li><b>Third and fourth sessions:</b> added here, not in the guide. Each is 15 easy minutes, and the fourth starts in week 4. Drop the short easy one first, then the drill review.</li>
    <li><b>KDBC cue and drill cards:</b> drill names and cues, adapted because an erg has no water, boat or crew.</li>
-   <li><b>Coaching draft:</b> stroke rates, which drill falls in which week, and side changes. Change the rates above.</li>
+   <li><b>Coaching draft:</b> the added sessions, suggested days, stroke rates, which drill falls in which week, and side changes. Change the rates above.</li>
    <li><b>Shoulders and back:</b> the guide suggests a bike or another low-impact option and does not include a paddle erg. Use the bike when your shoulders or back need the rest.</li>
    <li><b>Back on the water:</b> let water sessions replace the interval session.</li>
   </ul>
