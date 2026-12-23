@@ -117,7 +117,7 @@ function addTrainingBuilderActions13() {
 
     const note = document.createElement('p');
     note.className = 'training-builder-note13';
-    note.textContent = 'Creates a new Technique practice in KDBC Coach Tools using the first three shortlisted drills. Your current Training Builder practice is preserved as a saved backup.';
+    note.textContent = 'Creates a new Technique practice in KDBC Coach Tools using the first three shortlisted drills. It keeps the date, length, crew and festival timing already set there, and saves your current practice as a backup.';
     shortlistActions.insertAdjacentElement('beforebegin', note);
   }
 
