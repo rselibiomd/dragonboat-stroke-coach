@@ -107,38 +107,7 @@ function appendFeedbackExpansionOptions13() {
   if (typeof enhanceReviewWithGuides13 === 'function') enhanceReviewWithGuides13();
 }
 
-function ensureExpansionDrills13() {
-  const additions = [
-    {
-      name: 'Paddle Swings Away',
-      category: 'Catch & Entry',
-      useFor: 'Top hand drops or paddle swings away from the boat',
-      how: 'Keep the top hand supported in front of the face and over the side of the boat. Keep the bottom-hand thumb close to the side of the boat while using short controlled strokes.',
-      cues: ['Top hand in front', 'Thumb close']
-    },
-    {
-      name: 'Angled Entry Correction',
-      category: 'Catch & Entry',
-      useFor: 'Bent top arm or angled paddle entry',
-      how: 'At the set, balance the reach of the top and bottom arms so the paddle can enter close to vertical. Open the top arm enough to support the paddle without locking the elbow.',
-      cues: ['Open the top arm', 'Equal hands', 'Vertical blade']
-    },
-    {
-      name: 'Catch and Pull - Shoveling at Exit',
-      category: 'Exit & Starts',
-      useFor: 'Shoveling or scooping water at the exit',
-      how: 'Use slow connected strokes. As the blade reaches the hip, keep the chest tall and press the blade down and out so it clears without lifting water.',
-      cues: ['Press down and out', 'Chest tall']
-    }
-  ];
-
-  additions.forEach(drill => {
-    if (!drillLibrary13.some(item => item.name === drill.name)) drillLibrary13.push(drill);
-  });
-}
-
 addFeedbackExpansionData13();
-ensureExpansionDrills13();
 appendFeedbackExpansionOptions13();
 
 if (typeof renderTechniqueLibrary13 === 'function') renderTechniqueLibrary13('all');

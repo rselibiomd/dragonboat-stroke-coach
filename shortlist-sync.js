@@ -1,32 +1,5 @@
 /* Release 1.3 shortlist sync fix */
 
-const drillAliases13 = {
-  'Hang Time / Float it Back': 'Hang Time - Float it Back',
-  'Tall Paddling': 'Tall Paddling for Breathing'
-};
-
-function ensureReviewDrillsInLibrary13() {
-  if (!drillLibrary13.some(item => item.name === 'Pause Before the Catch')) {
-    drillLibrary13.push({
-      name: 'Pause Before the Catch',
-      category: 'Catch & Entry',
-      useFor: 'Front-end patience / set organization',
-      how: 'Arrive fully organized at the front with the paddle just above the water. Use a small controlled moment at the set, then take a clean stroke. Build into short continuous sequences without turning the control point into a long pause.',
-      cues: ['Get set first', 'Hold the front', 'Hinge and bury']
-    });
-  }
-
-  if (typeof drillGuidance13 !== 'undefined' && !drillGuidance13['Pause Before the Catch']) {
-    drillGuidance13['Pause Before the Catch'] = {
-      setup: 'Use a low controlled rate. The paddler should arrive organized at the front before the catch begins.',
-      dose: 'Start with single or short controlled sequences, then return to normal paddling and keep the same front-end patience.',
-      progression: 'Clear set position → short connected sequences → normal continuous stroke.',
-      watch: 'The paddler gets set before the catch without creating a visible dead stop.',
-      mistake: 'Holding the front too long and teaching a pause instead of a small moment of control.'
-    };
-  }
-}
-
 function normalizeDrillText13(value = '') {
   return String(value)
     .toLowerCase()
@@ -38,8 +11,7 @@ function normalizeDrillText13(value = '') {
 }
 
 function resolveShortlistDrillName13(name) {
-  ensureReviewDrillsInLibrary13();
-  const alias = drillAliases13[name] || name;
+  const alias = KDBC_DRILL_LIST.canonicalName(name);
   const exact = drillLibrary13.find(item => item.name === alias);
   if (exact) return exact.name;
   const normalized = normalizeDrillText13(alias);
@@ -170,7 +142,6 @@ renderResult = function renderResultWithShortlistSync13(result) {
   enhanceGeneratedDrillCards13(result);
 };
 
-ensureReviewDrillsInLibrary13();
 if (typeof renderDrillFilters13 === 'function') renderDrillFilters13();
 if (library13?.activeView === 'drills' && typeof renderDrillLibrary13 === 'function') {
   renderDrillLibrary13(document.getElementById('drillSearch13')?.value || '', activeDrillCategory13());

@@ -73,7 +73,7 @@ const drillBank = {
     purpose: 'Separate blade burial from the start of pressure.',
     how: 'Set at the front, bury the blade fully, then begin the pull. Use slow controlled strokes so the catch stays quiet.'
   },
-  'Hang Time / Float it Back': {
+  'Hang Time - Float it Back': {
     purpose: 'Reduce a rushed recovery and help the paddler arrive set before the catch.',
     how: 'Use a slower recovery and let the paddle float forward. Keep the boat running while the body and paddle organize for the next catch.'
   },
@@ -85,11 +85,17 @@ const drillBank = {
     purpose: 'Find a strong reachable catch position without overreaching.',
     how: 'Move a fully buried blade forward through the water to the strongest catch point, note that position, then use it as the air reach target.'
   },
-  'Tall Paddling': {
+  'Tall Paddling for Breathing': {
     purpose: 'Reinforce long posture and breathing through the stroke.',
     how: 'Contrast a compressed posture with a tall long-spine posture, then paddle while maintaining the taller body shape.'
   }
 };
+
+// Paddler-friendly wording above, or the shared drill card when there is none.
+function drillForFeedback(name) {
+  const card = KDBC_DRILL_LIST.find(name);
+  return { name, ...(drillBank[name] || { purpose: `${card.useFor}.`, how: card.how }) };
+}
 
 const phases = {
   setup: {
@@ -124,7 +130,7 @@ const phases = {
         observation: 'The upper body compresses or rounds as you move into the set position.',
         correction: 'Reach through rotation and a controlled hip position while keeping the spine long and the chest proud.',
         cue: 'Stay long at the front.',
-        drill: 'Tall Paddling'
+        drill: 'Tall Paddling for Breathing'
       },
       {
         id: 'setup-rushed',
@@ -132,7 +138,7 @@ const phases = {
         observation: 'The recovery moves quickly into the catch without a clear moment of organization at the front.',
         correction: 'Arrive at the set position first, then use a very small moment of control before initiating the catch. It should not become a visible stop.',
         cue: 'Get set first.',
-        drill: 'Hang Time / Float it Back'
+        drill: 'Hang Time - Float it Back'
       },
       {
         id: 'setup-overreach',
@@ -176,7 +182,7 @@ const phases = {
         observation: 'The body drops very low into the catch and the chest begins to close toward the water.',
         correction: 'Keep the hinge, but maintain a long spine and proud chest rather than diving down for extra reach.',
         cue: 'Hinge, but stay long.',
-        drill: 'Tall Paddling'
+        drill: 'Tall Paddling for Breathing'
       },
       {
         id: 'catch-before-burial',
@@ -220,7 +226,7 @@ const phases = {
         observation: 'The body remains folded forward for too much of the power phase.',
         correction: 'After connection, derotate and progressively bring the torso back toward tall while keeping the chest proud and spine long.',
         cue: 'Chest proud and derotate.',
-        drill: 'Tall Paddling'
+        drill: 'Tall Paddling for Breathing'
       },
       {
         id: 'pull-bottom-arm',
@@ -244,7 +250,7 @@ const phases = {
         observation: 'The shoulders and chest close as the pull develops.',
         correction: 'Maintain a long spine and proud chest while derotating. Avoid crunching down to keep the stroke going.',
         cue: 'Chest proud, stay long.',
-        drill: 'Tall Paddling'
+        drill: 'Tall Paddling for Breathing'
       }
     ]
   },
@@ -264,7 +270,7 @@ const phases = {
         observation: 'The blade reaches the hip but stays buried too long before releasing.',
         correction: 'Once the blade reaches the hip, release it quickly rather than allowing it to linger and travel behind you.',
         cue: 'Quick out at the hip.',
-        drill: 'Hang Time / Float it Back'
+        drill: 'Hang Time - Float it Back'
       },
       {
         id: 'exit-pull-past',
@@ -272,7 +278,7 @@ const phases = {
         observation: 'The paddle continues to be actively drawn behind the hip before the release.',
         correction: 'Finish useful pressure at the hip and transition immediately into the exit instead of squeezing extra length from the back of the stroke.',
         cue: 'Finish at the hip.',
-        drill: 'Hang Time / Float it Back'
+        drill: 'Hang Time - Float it Back'
       },
       {
         id: 'exit-awkward',
@@ -280,7 +286,7 @@ const phases = {
         observation: 'The transition from the end of the pull into recovery looks awkward or indirect.',
         correction: 'Keep the release compact. Once at the hip, get the blade clear and move forward into the recovery without extra movement behind the body.',
         cue: 'Out and forward.',
-        drill: 'Hang Time / Float it Back'
+        drill: 'Hang Time - Float it Back'
       },
       {
         id: 'exit-rushed-recovery',
@@ -288,7 +294,7 @@ const phases = {
         observation: 'The paddle rushes forward after the exit and the next set-up becomes compressed.',
         correction: 'Use the recovery to reset the body and paddle early. Let the boat run while you organize for the next catch.',
         cue: 'Let it run, set early.',
-        drill: 'Hang Time / Float it Back'
+        drill: 'Hang Time - Float it Back'
       }
     ]
   }
@@ -626,7 +632,7 @@ function generateFeedback() {
     strengths: strengths.map(x => `${x.phaseTitle}: ${x.text}`),
     priorities,
     cues,
-    drills: drillNames.map(name => ({ name, ...drillBank[name] })),
+    drills: drillNames.map(drillForFeedback),
     phaseFeedback,
     note: els.coachNote.value.trim(),
     cameraAngle: els.cameraAngle.value

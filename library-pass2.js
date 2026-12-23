@@ -85,6 +85,13 @@ const drillGuidance13 = {
     watch: 'Blade becomes fully established before meaningful pressure starts.',
     mistake: 'Turning the count into a long visible pause. The goal is sequencing, not stopping the boat.'
   },
+  'Pause Before the Catch': {
+    setup: 'Use a low controlled rate. The whole crew should arrive organized at the front before the catch begins.',
+    dose: 'Start with single or short controlled sequences, then return to normal paddling and keep the same front-end patience.',
+    progression: 'Clear set position → short connected sequences → normal continuous stroke.',
+    watch: 'The paddler gets set before the catch without creating a visible dead stop.',
+    mistake: 'Holding the front too long and teaching a pause instead of a small moment of control.'
+  },
   'Pause Strokes': {
     setup: 'Start with paddles just above the water and the crew fully set.',
     dose: 'Build from 1 stroke to 2, 3, and progressively up to 10. Rest shoulders between sets.',
