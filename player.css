@@ -6,7 +6,7 @@
 .player-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #06261e}
 .player-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #06261e}
 .player-seek:disabled{opacity:.4;cursor:default}
-.player-time{display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.player-time{display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted);white-space:nowrap}
 .player-time span:first-child{color:var(--accent-2);font-weight:800}
 .review-video{cursor:pointer}
 

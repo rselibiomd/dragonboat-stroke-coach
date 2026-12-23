@@ -299,7 +299,7 @@ function initializeHistory() {
   view.dataset.libraryView = 'history';
   view.innerHTML = `
     <div class="library-heading13">
-      <div><p class="eyebrow">STROKE REVIEW</p><h2>History</h2><p>Past reviews by paddler. Mark whether each correction held before you add a new one. Only text is saved, and only in this browser. Videos and images are never saved.</p></div>
+      <div><p class="eyebrow">Stroke Review</p><h2>History</h2><p>Past reviews by paddler. Mark whether each correction held before you add a new one. Only text is saved, and only in this browser. Videos and images are never saved.</p></div>
       <label class="library-search13"><span>Find a paddler</span><input id="historySearch" type="search" /></label>
     </div>
     <div class="history-tools"><button type="button" class="small-ghost-button" id="historyBackup">Save backup file</button>

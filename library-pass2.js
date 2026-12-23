@@ -85,6 +85,13 @@ const drillGuidance13 = {
     watch: 'Blade becomes fully established before meaningful pressure starts.',
     mistake: 'Turning the count into a long visible pause. The goal is sequencing, not stopping the boat.'
   },
+  'Pause Before the Catch': {
+    setup: 'Use a low controlled rate. The whole crew should arrive organized at the front before the catch begins.',
+    dose: 'Start with single or short controlled sequences, then return to normal paddling and keep the same front-end patience.',
+    progression: 'Clear set position → short connected sequences → normal continuous stroke.',
+    watch: 'The paddler gets set before the catch without creating a visible dead stop.',
+    mistake: 'Holding the front too long and teaching a pause instead of a small moment of control.'
+  },
   'Pause Strokes': {
     setup: 'Start with paddles just above the water and the crew fully set.',
     dose: 'Build from 1 stroke to 2, 3, and progressively up to 10. Rest shoulders between sets.',
@@ -288,7 +295,7 @@ function addDevelopmentSequence13() {
   block.className = 'development-sequence13';
   block.innerHTML = `
     <div class="development-copy13">
-      <span class="phase-kicker">KDBC DEVELOPMENT ORDER</span>
+      <span class="phase-kicker">KDBC development order</span>
       <strong>Build the platform before adding speed.</strong>
       <p>Stability supports technique. Technique allows timing and connection. Once the crew can repeat the stroke, build endurance, then power, and finally speed.</p>
     </div>
@@ -310,8 +317,8 @@ function addLibraryActions13() {
   const actions = document.createElement('div');
   actions.className = 'library-nav-actions13';
   actions.innerHTML = `
-    <button type="button" id="favoriteFilterButton13" class="app-nav-action13" aria-pressed="false">★ Favorites</button>
-    <button type="button" id="practiceShortlistButton13" class="app-nav-action13">Practice shortlist <span id="shortlistCount13">0</span></button>
+    <button type="button" id="favoriteFilterButton13" class="app-nav-action13" aria-pressed="false">★ Favourites</button>
+    <button type="button" id="practiceShortlistButton13" class="app-nav-action13">Shortlist <span id="shortlistCount13">0</span></button>
   `;
   nav.appendChild(actions);
   document.getElementById('favoriteFilterButton13').addEventListener('click', toggleFavoritesOnly13);
@@ -325,7 +332,7 @@ function createShortlistPanel13() {
   panel.className = 'practice-shortlist13 hidden';
   panel.innerHTML = `
     <div class="shortlist-heading13">
-      <div><span class="phase-kicker">PRACTICE SHORTLIST</span><h3>Drills for this session</h3></div>
+      <div><span class="phase-kicker">Practice shortlist</span><h3>Drills for this session</h3></div>
       <button type="button" id="closeShortlist13" class="small-ghost-button">Close</button>
     </div>
     <p class="muted">Build a small drill block around the technical problem you are actually coaching.</p>
@@ -459,12 +466,12 @@ renderCueLibrary13 = function pass2CueLibrary(query = '') {
   if (!target) return;
   target.innerHTML = items.length ? items.map(item => `
     <article class="cue-card13 enhanced-library-card13">
-      <button type="button" class="favorite-button13 ${isFavorite13('cues', item.focus) ? 'active' : ''}" data-favorite-cue="${libraryEscape(item.focus)}" aria-label="Favorite ${libraryEscape(item.focus)} cues">${isFavorite13('cues', item.focus) ? '★' : '☆'}</button>
+      <button type="button" class="favorite-button13 ${isFavorite13('cues', item.focus) ? 'active' : ''}" data-favorite-cue="${libraryEscape(item.focus)}" aria-label="Favourite ${libraryEscape(item.focus)} cues">${isFavorite13('cues', item.focus) ? '★' : '☆'}</button>
       <span class="phase-kicker">${libraryEscape(item.focus)}</span>
       <div class="cue-chips13">${item.cues.map(cue => `<strong>${libraryEscape(cue)}</strong>`).join('')}</div>
       <p>${libraryEscape(item.useFor)}</p>
     </article>
-  `).join('') : `<p class="library-empty13">${favoritesOnly13() ? 'No favorite cues match this view.' : 'No cues match that search.'}</p>`;
+  `).join('') : `<p class="library-empty13">${favoritesOnly13() ? 'No favourite cues match this view.' : 'No cues match that search.'}</p>`;
   target.querySelectorAll('[data-favorite-cue]').forEach(button => button.addEventListener('click', () => toggleFavorite13('cues', button.dataset.favoriteCue)));
 };
 
@@ -490,7 +497,7 @@ renderDrillLibrary13 = function pass2DrillLibrary(query = '', category = 'All') 
     const shortlisted = libraryPass2.shortlist.includes(item.name);
     return `
       <article class="drill-card13 enhanced-drill-card13" data-drill-name="${libraryEscape(item.name)}">
-        <button type="button" class="favorite-button13 ${isFavorite13('drills', item.name) ? 'active' : ''}" data-favorite-drill="${libraryEscape(item.name)}" aria-label="Favorite ${libraryEscape(item.name)}">${isFavorite13('drills', item.name) ? '★' : '☆'}</button>
+        <button type="button" class="favorite-button13 ${isFavorite13('drills', item.name) ? 'active' : ''}" data-favorite-drill="${libraryEscape(item.name)}" aria-label="Favourite ${libraryEscape(item.name)}">${isFavorite13('drills', item.name) ? '★' : '☆'}</button>
         <div class="drill-heading13"><span>${libraryEscape(item.category)}</span><h3>${libraryEscape(item.name)}</h3></div>
         <dl>
           <div><dt>Use for</dt><dd>${libraryEscape(item.useFor)}</dd></div>
@@ -507,7 +514,7 @@ renderDrillLibrary13 = function pass2DrillLibrary(query = '', category = 'All') 
         </div>
       </article>
     `;
-  }).join('') : `<p class="library-empty13">${favoritesOnly13() ? 'No favorite drills match these filters.' : 'No drills match those filters.'}</p>`;
+  }).join('') : `<p class="library-empty13">${favoritesOnly13() ? 'No favourite drills match these filters.' : 'No drills match those filters.'}</p>`;
 
   target.querySelectorAll('[data-favorite-drill]').forEach(button => button.addEventListener('click', () => toggleFavorite13('drills', button.dataset.favoriteDrill)));
   target.querySelectorAll('[data-use-drill]').forEach(button => button.addEventListener('click', () => addToShortlist13(button.dataset.useDrill)));
@@ -570,8 +577,6 @@ function initializePass2() {
   renderCueLibrary13();
   renderDrillLibrary13('', activeDrillCategory13());
   enhanceTechniqueReviewLinks13();
-  const badge = document.querySelector('.local-badge');
-  if (badge) badge.textContent = 'Release 1.3 · Pass 2';
 }
 
 initializePass2();

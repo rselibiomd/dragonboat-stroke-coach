@@ -1,0 +1,64 @@
+/* The look shared with Coach Tools and Winter Perg: Archivo, lake navy, one red,
+   and white for whatever is selected. */
+@media screen{
+  html{font-family:Archivo,system-ui,sans-serif}
+  h1,h2,h3,h4{font-stretch:112%;font-weight:750;letter-spacing:-.015em}
+  .app-shell{width:min(1220px,calc(100% - 36px));padding-top:0}
+  .eyebrow,.phase-kicker{color:var(--accent)!important;font-size:.9rem;font-weight:650}
+
+  /* The header is the same lake sky as the Coach Tools home screen. */
+  .branded-hero{position:relative;isolation:isolate;align-items:end;padding:26px 0 22px;margin-bottom:16px;color:#fff}
+  .branded-hero::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(#12395a,#2a667f)}
+  .branded-hero h1{font-size:clamp(2.1rem,5vw,3rem);line-height:1.05}
+  .branded-hero .eyebrow{color:#fff!important;font-size:1rem;font-weight:560;margin-bottom:4px}
+  .branded-hero .hero-copy{color:#dcecf6;margin-top:8px;font-size:1rem;line-height:1.45}
+  .branded-hero .skin-picker{color:#dcecf6;font-size:.88rem;font-weight:560}
+  .branded-hero .skin-picker select{background:#0b1a2b8c;border-color:#ffffff4d;border-radius:12px;color:#fff;font-size:1rem;font-weight:620;min-height:44px;padding:8px 12px}
+  .branded-hero .skin-picker option{background:#0b1a2b;color:#fff}
+
+  .panel{border:0;border-radius:18px}
+  :root[data-skin="deck-light"] .panel{border:1px solid var(--line)}
+  .notice{border:0;border-radius:14px;font-size:.95rem}
+  .selection-guide{border-left:0;border-radius:12px;background:var(--panel-2)}
+  .drop-zone,.drop-zone.secondary{border-color:var(--line);background:var(--panel-2)}
+  .drop-zone:hover,.drop-zone.dragging{background:var(--panel-2)}
+  .step{background:#d51f2c!important;color:#fff!important;font-size:.95rem;font-weight:750}
+  .required,.optional{border:0;background:var(--panel-2);color:var(--muted);font-size:.86rem}
+
+  /* One primary button, and white for the selected tab. */
+  .primary-button{background:#d51f2c;color:#fff;border-radius:12px;font-weight:650;min-height:46px}
+  .primary-button:hover{background:#b81622}
+  .app-navigation13{top:8px;border:0;border-radius:14px;background:var(--panel-2);box-shadow:0 8px 24px #0003;backdrop-filter:none}
+  .app-nav-button,.phase-tab,.mode-button,.app-nav-action13,.library-filter-button13{font-weight:620;min-height:44px}
+  .app-nav-button{font-size:1rem;padding:8px 4px}
+  .app-nav-action13{border:0;background:transparent;font-size:.92rem;min-height:40px}
+  .phase-tabs{border:0;border-radius:14px;background:var(--panel-2)}
+  .phase-tab,.mode-button{border-color:transparent;border-radius:10px;background:transparent!important}
+  .mode-button{background:var(--panel-2)!important}
+  .library-filter-button13{border-color:transparent;background:var(--panel-2);color:var(--text);font-size:.92rem;padding:7px 14px}
+  .app-nav-button.active,.phase-tab.active,.mode-button.active,.library-filter-button13.active{border-color:transparent;background:#fff!important;color:#0b1a2b!important}
+  :root[data-skin="deck-light"] :is(.app-nav-button,.phase-tab,.mode-button,.library-filter-button13).active{background:#0b1a2b!important;color:#fff!important}
+  :root[data-skin="deck-light"] :is(.app-navigation13,.phase-tabs){background:#edf3f6}
+
+  .phase-review-card,.check-option,.feedback-card,.video-review-card,.drill-card13,.tech-issue13,.cue-card13,.history-review{border-color:transparent;background:var(--panel-2)!important}
+  .check-option{align-items:center;min-height:48px}
+  .check-option:has(input:checked){border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 16%,var(--panel-2))!important}
+  .phase-review-card{border-radius:16px;background:transparent!important;padding-inline:0}
+  .priority-number,.priority-heading>span,.tech-phase-number13,.shortlist-number13,.development-steps13 b{background:#d51f2c;color:#fff}
+  #shortlistCount13{background:#d51f2c;color:#fff;font-size:.82rem}
+  button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+}
+@media screen and (max-width:700px){
+  .branded-hero{align-items:start;flex-direction:column;gap:14px;padding:20px 0 18px}
+  .branded-hero .hero-tools{display:block;width:auto}
+  .branded-hero .skin-picker{align-items:center;flex-direction:row;gap:10px}
+  .panel{padding:18px 16px}
+  .app-nav-button{font-size:.9rem;font-stretch:92%;padding:8px 1px}
+  .app-navigation13 .library-nav-actions13{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .app-nav-action13{font-size:.86rem;padding:6px 7px;white-space:nowrap}
+  .app-navigation13 .training-builder-link13{width:auto}
+}
+/* Dark skins printed dark text on a dark panel when background graphics were on. */
+@media print{
+  :root[data-skin] .panel{background:#fff!important}
+}

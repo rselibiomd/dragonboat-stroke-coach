@@ -8,7 +8,7 @@ function alignDevelopmentSequenceFinal13() {
   if (!block) return;
   block.innerHTML = `
     <div class="development-copy13">
-      <span class="phase-kicker">KDBC DEVELOPMENT ORDER</span>
+      <span class="phase-kicker">KDBC development order</span>
       <strong>Build the platform before adding speed.</strong>
       <p>Stability supports technique. Once the stroke is repeatable, build endurance, then power, and finally speed. Timing and connection are coached throughout every phase as technical standards.</p>
     </div>
@@ -146,6 +146,3 @@ function watchShortlistForTrainingTransfer13() {
 alignDevelopmentSequenceFinal13();
 addTrainingBuilderActions13();
 watchShortlistForTrainingTransfer13();
-
-const finalBadge13 = document.querySelector('.local-badge');
-if (finalBadge13) finalBadge13.textContent = 'Release 1.3 · Final';
