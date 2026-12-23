@@ -467,7 +467,7 @@ function buildPhaseReview() {
     section.className = 'phase-review-card';
     section.innerHTML = `
       <div class="phase-review-heading">
-        <div><span class="phase-kicker">${phase.title}</span><h3>${phase.title}</h3></div>
+        <div><h3>${phase.title}</h3></div>
         <p>${phase.reminder}</p>
       </div>
       <div class="observation-columns">

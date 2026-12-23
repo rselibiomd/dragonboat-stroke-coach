@@ -15,8 +15,6 @@ function releasePhaseLabel(key) {
 }
 
 function injectReleaseControls() {
-  const badge = document.querySelector('.local-badge');
-  if (badge) badge.textContent = 'Release 1.2 · 100% browser based';
 
   const guide = document.querySelector('.selection-guide');
   if (guide && !document.getElementById('reviewModeControls')) {

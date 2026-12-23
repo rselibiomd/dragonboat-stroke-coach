@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="export.css" />
   <link rel="stylesheet" href="fullscreen-fix.css" />
   <link rel="stylesheet" href="history.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" />
+  <link rel="stylesheet" href="look.css" />
 </head>
 <body>
   <div class="legacy-hooks" aria-hidden="true">
@@ -30,9 +32,9 @@
           <img class="kdbc-logo" src="https://raw.githubusercontent.com/rselibiomd/dragon-boat-training-builder/main/public/kdbc-logo.jpeg" alt="Kingston Dragon Boat Club logo" />
         </div>
         <div>
-          <p class="eyebrow">KINGSTON DRAGONBOAT CLUB</p>
-          <h1>Dragonboat Stroke Review</h1>
-          <p class="hero-copy">Review a paddler clip frame by frame, compare it with a reference video, select what you actually observe, and generate clear standardized coaching feedback.</p>
+          <p class="eyebrow">Kingston Dragonboat Club</p>
+          <h1>Stroke Review</h1>
+          <p class="hero-copy">Review a clip frame by frame, select what you see, and send the paddler clear feedback.</p>
         </div>
       </div>
       <div class="hero-tools">
@@ -44,7 +46,6 @@
             <option value="deck-light">Deck Light</option>
           </select>
         </label>
-        <div class="local-badge">Release 1.4 · Export & Sharing</div>
       </div>
     </header>
 
@@ -100,7 +101,7 @@
     </section>
 
     <section id="resultPanel" class="panel result-panel hidden">
-      <div class="result-header"><div><p class="eyebrow">PADDLER FEEDBACK</p><h2 id="resultTitle">Stroke review</h2></div><div class="result-actions"><button id="copyButton" class="ghost-button" type="button">Copy feedback</button><button id="printButton" class="ghost-button" type="button">Print</button></div></div>
+      <div class="result-header"><div><p class="eyebrow">Paddler feedback</p><h2 id="resultTitle">Stroke review</h2></div><div class="result-actions"><button id="copyButton" class="ghost-button" type="button">Copy feedback</button><button id="printButton" class="ghost-button" type="button">Print</button></div></div>
       <div id="overallCard" class="feedback-card emphasis"></div>
       <div class="two-column"><div class="feedback-card"><h3>What is working</h3><ul id="strengthsList"></ul></div><div class="feedback-card"><h3>Simple cues</h3><ul id="cuesList" class="cue-list"></ul></div></div>
       <div class="feedback-card"><h3>Priority corrections</h3><div id="prioritiesList" class="priority-list"></div></div>

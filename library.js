@@ -82,7 +82,7 @@ function createLibraryShell() {
   shell.innerHTML = `
     <section class="panel library-view13" data-library-view="technique">
       <div class="library-heading13">
-        <div><p class="eyebrow">KDBC COACH LIBRARY</p><h2>Technique</h2><p>Use the stroke model to identify the phase first, then coach the biggest visible limiter.</p></div>
+        <div><p class="eyebrow">KDBC coach library</p><h2>Technique</h2><p>Use the stroke model to identify the phase first, then coach the biggest visible limiter.</p></div>
       </div>
       <div id="techniquePhaseNav13" class="library-filter-row13"></div>
       <div id="techniqueLibrary13"></div>
@@ -90,7 +90,7 @@ function createLibraryShell() {
 
     <section class="panel library-view13 hidden" data-library-view="cues">
       <div class="library-heading13">
-        <div><p class="eyebrow">KDBC COACH LIBRARY</p><h2>Coach Cue Bank</h2><p>Use one cue at a time. Fix the biggest boat-wide limiter first.</p></div>
+        <div><p class="eyebrow">KDBC coach library</p><h2>Coach Cue Bank</h2><p>Use one cue at a time. Fix the biggest boat-wide limiter first.</p></div>
         <label class="library-search13"><span>Find a cue</span><input id="cueSearch13" type="search" placeholder="e.g., rotation, heavy water, exit" /></label>
       </div>
       <div id="cueLibrary13" class="cue-library-grid13"></div>
@@ -98,7 +98,7 @@ function createLibraryShell() {
 
     <section class="panel library-view13 hidden" data-library-view="drills">
       <div class="library-heading13">
-        <div><p class="eyebrow">KDBC COACH LIBRARY</p><h2>Drill Library</h2><p>Choose the drill because it addresses the technical problem you observed, not simply because it is familiar.</p></div>
+        <div><p class="eyebrow">KDBC coach library</p><h2>Drill Library</h2><p>Choose the drill because it addresses the technical problem you observed, not simply because it is familiar.</p></div>
         <label class="library-search13"><span>Find a drill</span><input id="drillSearch13" type="search" placeholder="e.g., timing, catch, rotation" /></label>
       </div>
       <div id="drillCategoryFilters13" class="library-filter-row13"></div>
@@ -280,8 +280,6 @@ function initializeLibrary13() {
   renderDrillLibrary13();
   wireLibrarySearch13();
   enhanceReviewWithGuides13();
-  const badge = document.querySelector('.local-badge');
-  if (badge) badge.textContent = 'Release 1.3 · Browser based';
 }
 
 initializeLibrary13();

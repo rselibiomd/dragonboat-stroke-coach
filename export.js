@@ -424,7 +424,7 @@ function createAnnotationDialog14() {
   dialog.innerHTML = `
     <div class="annotation-shell14">
       <div class="annotation-header14">
-        <div><span class="phase-kicker">FRAME ANNOTATION</span><h3 id="annotationTitle14">Phase frame</h3></div>
+        <div><span class="phase-kicker">Annotate</span><h3 id="annotationTitle14">Phase frame</h3></div>
         <button type="button" id="annotationClose14" class="small-ghost-button">Close</button>
       </div>
       <div class="annotation-toolbar14" role="toolbar" aria-label="Annotation tools">
@@ -645,7 +645,7 @@ function createExportHub14() {
   hub.className = 'export-hub14 hidden';
   hub.innerHTML = `
     <div class="export-heading14">
-      <div><span class="phase-kicker">RELEASE 1.4</span><h3>Export & Share</h3><p>Turn the coach review into something the paddler can keep.</p></div>
+      <div><h3>Export & Share</h3><p>Turn the coach review into something the paddler can keep.</p></div>
       <span id="exportFrameStatus14" class="export-status14">0 / 4 phases marked</span>
     </div>
     <div class="export-grid14">
@@ -1009,8 +1009,6 @@ function initializeRelease14() {
   createStrokeLoopTools14();
   observeRelease14();
   updateExportState14();
-  const badge = document.querySelector('.local-badge');
-  if (badge) badge.textContent = 'Release 1.4 · Export & Sharing';
 }
 
 initializeRelease14();

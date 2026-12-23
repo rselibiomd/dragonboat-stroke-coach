@@ -6,18 +6,16 @@
 .brand-logo-frame{flex:0 0 auto;width:126px;height:76px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.18);overflow:hidden}
 .kdbc-logo{display:block;max-width:100%;max-height:100%;object-fit:contain}
 .hero-tools{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.skin-picker{min-width:145px;font-size:.72rem;color:var(--muted);gap:5px}
-.skin-picker select{padding:8px 10px;border-radius:999px;font-size:.78rem;font-weight:750}
-.local-badge{font-size:0}
-.local-badge::after{content:"Release 1.2.1 · Browser based";font-size:.78rem}
+.skin-picker{min-width:145px;font-size:.82rem;color:var(--muted);gap:5px}
+.skin-picker select{padding:8px 10px;border-radius:999px;font-size:.82rem;font-weight:750}
 .file-action-row{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
-.file-action-row .small-ghost-button{font-size:.76rem;padding:7px 10px}
+.file-action-row .small-ghost-button{font-size:.82rem;padding:7px 10px}
 
 .review-completion{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.review-completion span{border:1px solid var(--line);border-radius:999px;padding:5px 8px;font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.015)}
+.review-completion span{border:1px solid var(--line);border-radius:999px;padding:5px 8px;font-size:.82rem;color:var(--muted);background:rgba(255,255,255,.015)}
 .review-completion span.complete{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));color:var(--accent-2);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .phase-buttons button.marked{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#091626);color:var(--accent-2)}
-.keyboard-hint{margin:8px 0 12px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.015);font-size:.75rem;color:var(--muted)}
+.keyboard-hint{margin:8px 0 12px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.015);font-size:.82rem;color:var(--muted)}
 .keyboard-hint summary{cursor:pointer;font-weight:800;color:var(--text)}
 .keyboard-hint[open]{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .keyboard-hint[open] summary{width:100%;margin-bottom:3px}
@@ -28,29 +26,27 @@
 .print-brand img{width:94px;height:54px;object-fit:contain;background:#fff}
 .print-brand div{display:flex;flex-direction:column;gap:2px}
 .print-brand strong{font-size:1rem}
-.print-brand span{font-size:.8rem;color:#555}
+.print-brand span{font-size:.86rem;color:#555}
 #printPaddlerMessageText{white-space:pre-wrap;line-height:1.55;font-size:.95rem}
 
 /* KDBC Night, default branded review environment. */
 :root[data-skin="kdbc-night"]{
   color-scheme:dark;
-  --bg:#07111f;
-  --panel:#111d30;
-  --panel-2:#17263d;
-  --line:#2a3d57;
-  --text:#f4f7fb;
-  --muted:#aeb9c9;
-  --accent:#6fb1e5;
-  --accent-2:#cae8ff;
-  --warning:#f0bc6b;
-  --danger:#f2787d;
-  --shadow:0 18px 50px rgba(0,0,0,.28)
+  --bg:#0c1620;
+  --panel:#142331;
+  --panel-2:#1a2c3c;
+  --line:#2f4557;
+  --text:#f1f6f9;
+  --muted:#a9bac7;
+  --accent:#a9cbe0;
+  --accent-2:#dcecf6;
+  --warning:#f3cf9f;
+  --danger:#ff9ba1;
+  --shadow:none
 }
-:root[data-skin="kdbc-night"] body{background:radial-gradient(circle at top left,#132f51 0,#07111f 40%)}
-:root[data-skin="kdbc-night"] .eyebrow{color:#7ebce9}
-:root[data-skin="kdbc-night"] .step{background:#6faedf;color:#07111f}
-:root[data-skin="kdbc-night"] .notice{border-color:#364e70;background:rgba(71,126,175,.11);color:#e6f2fb}
-:root[data-skin="kdbc-night"] .panel{background:linear-gradient(160deg,rgba(23,38,61,.97),rgba(13,26,43,.97))}
+:root[data-skin="kdbc-night"] body{background:var(--bg)}
+:root[data-skin="kdbc-night"] .notice{border-color:var(--line);background:var(--panel);color:var(--muted)}
+:root[data-skin="kdbc-night"] .panel{background:var(--panel)}
 :root[data-skin="kdbc-night"] input,
 :root[data-skin="kdbc-night"] select,
 :root[data-skin="kdbc-night"] textarea,
@@ -62,9 +58,7 @@
 :root[data-skin="kdbc-night"] .phase-tab,
 :root[data-skin="kdbc-night"] .small-ghost-button,
 :root[data-skin="kdbc-night"] .reference-mark-buttons button,
-:root[data-skin="kdbc-night"] .compare-button{background:#0b192a}
-:root[data-skin="kdbc-night"] .primary-button{background:#6faedf;color:#07111f}
-:root[data-skin="kdbc-night"] .local-badge{border-color:#6a4050;background:rgba(184,68,75,.10);color:#f0b2b4}
+:root[data-skin="kdbc-night"] .compare-button{background:#0c1620}
 
 /* Focus Teal preserves the original coaching-tool aesthetic. */
 :root[data-skin="focus-teal"]{
@@ -86,22 +80,21 @@
 /* Deck Light is optimized for daylight, bright docks and print-adjacent review. */
 :root[data-skin="deck-light"]{
   color-scheme:light;
-  --bg:#eef2f5;
+  --bg:#ffffff;
   --panel:#ffffff;
-  --panel-2:#f7f9fb;
-  --line:#cbd4dd;
-  --text:#14202e;
-  --muted:#5f6c79;
+  --panel-2:#edf3f6;
+  --line:#d4dee5;
+  --text:#0f1f2d;
+  --muted:#4d6071;
   --accent:#1d6597;
   --accent-2:#194f75;
   --warning:#8b5b0c;
   --danger:#aa353a;
-  --shadow:0 14px 36px rgba(36,53,70,.11)
+  --shadow:none
 }
-:root[data-skin="deck-light"] body{background:linear-gradient(180deg,#e7edf2,#f4f6f8 320px)}
+:root[data-skin="deck-light"] body{background:var(--bg)}
 :root[data-skin="deck-light"] .panel{background:#fff}
 :root[data-skin="deck-light"] .notice{border-color:#bfd0de;background:#edf6fb;color:#21394d}
-:root[data-skin="deck-light"] .local-badge{border-color:#cbd4dd;background:#fff;color:#364a5c}
 :root[data-skin="deck-light"] .drop-zone{background:#f8fbfd;border-color:#9bb6c9}
 :root[data-skin="deck-light"] .drop-zone.secondary{background:#fafbfc}
 :root[data-skin="deck-light"] .video-review-card,
@@ -125,7 +118,6 @@
 :root[data-skin="deck-light"] .compare-button,
 :root[data-skin="deck-light"] .player-button{background:#fff;color:#14202e}
 :root[data-skin="deck-light"] .external-player-controls{background:#f7f9fb}
-:root[data-skin="deck-light"] .primary-button{background:#1d6597;color:#fff}
 :root[data-skin="deck-light"] .ghost-button{background:#fff;color:#14202e}
 :root[data-skin="deck-light"] .phase-buttons button.marked{background:#e8f2f8;color:#164d72}
 :root[data-skin="deck-light"] .key-frame-card{background:#f7f9fb;color:#14202e}
@@ -158,11 +150,11 @@
   .skin-picker{min-width:0}
   .skin-picker select{border-radius:10px}
   .review-completion{gap:4px}
-  .review-completion span{font-size:.64rem;padding:4px 6px}
-  .phase-buttons button{font-size:.72rem;padding:8px 5px}
+  .review-completion span{font-size:.82rem;padding:4px 6px}
+  .phase-buttons button{font-size:.82rem;padding:8px 5px}
   .keyboard-hint{display:none}
   .video-review-card:fullscreen .video-options,
-  .video-review-card.pseudo-fullscreen .video-options{font-size:.72rem;gap:6px}
+  .video-review-card.pseudo-fullscreen .video-options{font-size:.82rem;gap:6px}
   .video-review-card:fullscreen .review-video,
   .video-review-card.pseudo-fullscreen .review-video{max-height:calc(100vh - 300px)}
   .video-review-card:fullscreen .scrub-controls,
