@@ -2,7 +2,7 @@
 
 const library13 = {
   activeView: 'review',
-  logoUrl: 'https://raw.githubusercontent.com/rselibiomd/dragon-boat-training-builder/main/public/kdbc-logo.jpeg'
+  logoUrl: 'kdbc-logo.jpeg'
 };
 
 const techniqueModel13 = {

@@ -1,7 +1,7 @@
 /* Release 1.2.1 stabilization and usability */
 
 const stabilization = {
-  logoUrl: 'https://raw.githubusercontent.com/rselibiomd/dragon-boat-training-builder/main/public/kdbc-logo.jpeg',
+  logoUrl: 'kdbc-logo.jpeg',
   skinKey: 'kdbc-stroke-review-skin'
 };
 

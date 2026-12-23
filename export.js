@@ -17,7 +17,7 @@ const exportState14 = {
     end: null,
     preview: null
   },
-  logoUrl: 'https://raw.githubusercontent.com/rselibiomd/dragon-boat-training-builder/main/public/kdbc-logo.jpeg'
+  logoUrl: 'kdbc-logo.jpeg'
 };
 
 const phaseOrder14 = ['setup', 'catch', 'pull', 'exit'];
