@@ -7,16 +7,10 @@
     const label = document.createElement('strong');
     label.textContent = 'Dragon Boat Canada Level 1 manual';
     links.appendChild(label);
-    for (const [href, text, download] of [
-      ['dbc-reference.html', 'Browse original drill reference ↗', false],
-      ['Dragon_Boat_Canada_Coach_Reference.pdf', 'Download PDF', true]
-    ]) {
-      const link = document.createElement('a');
-      link.href = href; link.textContent = text; link.style.color = 'inherit';
-      if (download) link.download = 'Dragon_Boat_Canada_Coach_Reference.pdf';
-      else { link.target = '_blank'; link.rel = 'noopener'; }
-      links.appendChild(link);
-    }
+    const link = document.createElement('a');
+    link.href = 'dbc-reference.html'; link.textContent = 'Browse original drill reference ↗'; link.style.color = 'inherit';
+    link.target = '_blank'; link.rel = 'noopener';
+    links.appendChild(link);
     return links;
   };
   document.querySelectorAll('[data-library-view="drills"],[data-library-view="technique"]').forEach(section => {
