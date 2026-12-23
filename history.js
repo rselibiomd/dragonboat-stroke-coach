@@ -292,7 +292,7 @@ function initializeHistory() {
   tab.dataset.appView = 'history';
   tab.textContent = 'History';
   tab.addEventListener('click', () => { renderHistory(); switchLibraryView('history'); });
-  nav.appendChild(tab);
+  nav.insertBefore(tab, nav.querySelector('.library-nav-actions13'));
 
   const view = document.createElement('section');
   view.className = 'panel library-view13 hidden';
