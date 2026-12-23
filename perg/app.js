@@ -86,7 +86,8 @@ function build(w,type,short,first){
 function testSegs(){const s=S(),d=s.testSide,e=+s.easy;return [...split(480,4,d,{k:'easy',name:'Warm-up',spm:e,cue:'Easy. Loosen the hips and shoulders'}),{k:'easy',name:'Build',sec:60,side:d,spm:e+10,cue:'A little firmer, still in control'},{k:'easy',name:'Easy',sec:60,side:d,spm:e-5,cue:'Settle'},{k:'rest',name:'Rest',sec:60,cue:'Reset the monitor to zero. Check the resistance setting'},{k:'test',name:'Test',sec:120,side:d,cue:'Build, hold, then lift in the last 30 seconds'},{k:'easy',name:'Note your distance',sec:60,cue:'Read the monitor now, then paddle easily'},...split(120,2,other(d),{k:'easy',name:'Cool-down',spm:e-5,cue:'Easy. Breathe'})]}
 const total=a=>a.reduce((t,g)=>t+g.sec,0);
 function lastFirst(){const l=logs().find(x=>x.first);return l?other(l.first):'L'}
-const doneIn=(w,t)=>logs().some(l=>l.week===w&&l.type===t);
+const early=d=>d<S().start; // practice before week 1 does not tick off the plan
+const doneIn=(w,t)=>logs().some(l=>l.week===w&&l.type===t&&!early(l.date));
 
 /* ---------- load and pain: session load is minutes x effort ---------- */
 const wkOf=d=>Math.floor(days(parse(S().start),parse(d))/7)+1;
@@ -161,7 +162,7 @@ function draw(){
   else if(g.k==='drill'){h=n;p=g.cue+' Change sides every minute. Adapted for the erg from Card '+DR[WK[sel.type==='skill'&&w>1?w-2:w-1][1]][1]+'.'}
   else if(n==='Easy paddling'){h=n;p=`${sel.type==='recov'?'Very light, effort 2 to 3. ':''}You can talk in full sentences, at about ${g.spm} spm. Change sides every ${clock(g.sec)}.`}
   else if(n==='Rest'||n==='Test'){h=n;p=g.cue+'.'}
-  else{h=n;p=`About ${g.spm} spm`+(sel.type==='test'?'.':', half on each side.')}
+  else{h=n;p=g.spm?`About ${g.spm} spm`+(sel.type==='test'?'.':', half on each side.'):g.cue+'.'}
   const c1=n==='rounds'?'brisk':g.k==='drill'?'drill':n==='Easy paddling'?'':'soft';return `<li><i class="${c1}"></i><b>${clock(sec)}</b><div><h3>${esc(h)}</h3><p class="dim">${esc(p)}</p></div></li>`}).join('');
  $('t-note').textContent=lift?(w>16?'The quick work in this block needs your week 16 coach review first. ':'')+(LIGHT.includes(w)?'Lighter week: easier loads, and complete your coach review in the hub. ':'')+'Stop an exercise if it hurts or your movement changes, and save a concern for your coach. Tick the session off in the hub too.':sel.type==='int'?'Only after your week 16 coach review in the hub. Do this at most once a week, and at least a day away from strength work.'
   :sel.type==='test'?'Do this rested, with a day off the erg and strength work before it. The easy steady and drill review sessions drop out this week to make room.'
@@ -251,16 +252,17 @@ $('form').onsubmit=e=>{e.preventDefault();
  if(isLift(edit.base.type)){delete d.side;delete d.erg}
  if(edit.isTest){d.type='test';d.cp=v.cp;d.min=2;d.first=null}else if(!isLift(edit.base.type))d.type=v.type;
  if(!d.week){const w=Math.floor(days(parse(S().start),parse(v.date))/7)+1;d.week=w>=1&&w<=28?w:null}
+ if(early(d.date))d.week=null;
  const back=edit.from,fresh=!edit.id&&back==='today'&&d.type!=='test',id=edit.id||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kept=put(id,d);
  if(d.erg&&!S().erg)put('settings',{...S(),erg:d.erg});
  LS.set('draft',null);edit=null;sel.type=null;sel.first=null;draw();if(fresh&&kept)return drawDone(id);show(d.type==='test'?'test':back==='today'?'log':back);
  toast(d.pain>=4?'Saved. With pain at '+d.pain+', drop the short sessions this week, use the bike next time and save a concern for your coach in the hub.':d.type==='test'?'Test saved.':isLift(d.type)?'Saved. Tick '+ALL[d.type]+' off in the hub too.':'Saved. Log '+(d.min||'')+' minutes in the hub too.')};
 function drawDone(id){
  const d=docs[id],w=d.week,lift=isLift(d.type),plan=w?sched(w):[],n=plan.filter(x=>doneIn(w,x[1])).length,all=n===plan.length,u=S().unit;
- $('d-sub').textContent=[ALL[d.type],w&&'week '+w].filter(Boolean).join(', ');$('d-title').textContent=w&&all?'Week '+w+' done':'Session done';
+ $('d-sub').textContent=[ALL[d.type],w?'week '+w:early(d.date)&&'practice'].filter(Boolean).join(', ');$('d-title').textContent=w&&all?'Week '+w+' done':'Session done';
  const sets=lift?Object.values(d.sets||{}).reduce((t,x)=>t+x.s.length,0):0;
  $('d-stats').innerHTML=[[d.min&&Math.round(d.min),'minutes'],[sets,sets===1?'set':'sets'],[d.dist,'metres'],[d.dist&&d.min&&clock(d.min*30000/d.dist),'per 500 m'],[d.rpe==null?0:String(d.rpe),'effort']].filter(x=>x[0]).slice(0,4).map(([a,b])=>`<div><dt>${b}</dt><dd>${esc(a)}</dd></div>`).join('');
- $('d-week').innerHTML=w?strip(w,plan,false):'';$('d-week').hidden=!w;$('d-prog').textContent=w?`${n} of ${plan.length} sessions done this week`:'';
+ $('d-week').innerHTML=w?strip(w,plan,false):'';$('d-week').hidden=!w;$('d-prog').textContent=w?`${n} of ${plan.length} sessions done this week`:early(d.date)?`Practice does not count toward the plan. Week 1 starts ${long(parse(S().start))}.`:'';$('d-hub').hidden=!w;
  $('d-warn').hidden=!(d.pain>=4);$('d-warn').textContent=`You logged pain at ${d.pain}. Drop the short sessions this week, use the bike next time and save a concern for your coach in the hub.`;
  const top=l=>Math.max(0,...l.map(s=>s[0]||0)),best=lift?Object.entries(d.sets||{}).flatMap(([k,x])=>{const old=past(k,id).filter(o=>o.date<=d.date),me=top(x.s);return old.length&&me>0&&me>Math.max(...old.map(o=>top(o.sets)))?[`${EX[k].name} ${me} ${u}`]:[]}):[];
  $('d-best').hidden=!best.length;$('d-best').textContent='Heaviest so far: '+best.join(', ')+'.';
@@ -283,7 +285,7 @@ function beep(f,len,at=0,vol=.35){if(sound==='off'||!ac)return;const o=ac.create
 function audio(){try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume()}catch{}}
 const buzz=()=>{try{navigator.vibrate?.(300)}catch{}};
 async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch{lock=null}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(run?.t0){wake();step()}else if(L&&!L.quick)wake()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;ac?.resume?.().catch(()=>{});if(run?.t0){wake();step()}else if(L&&!L.quick)wake()});
 function begin(segs,meta){audio();run={segs,meta,acc:0,t0:now(),i:-1,cd:-1};saveRun();wake();openRun()}
 const saveRun=()=>LS.set('run',run&&{segs:run.segs,meta:run.meta,acc:run.acc,t0:run.t0});
 function openRun(){$('rdial').innerHTML=`<svg viewBox="0 0 320 320">${rings(run.segs)}<circle id="rhand" r="7" fill="#fff"/><text id="rclock" x="160" y="188" text-anchor="middle" font-size="82" font-weight="800" fill="#fff" style="font-variant-numeric:tabular-nums"></text></svg>`;$('runner').hidden=false;document.body.style.overflow='hidden';clearInterval(tick);tick=setInterval(step,150);step()}
